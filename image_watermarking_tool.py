@@ -19,6 +19,58 @@ import cv2
 import numpy as np
 from google.colab.patches import cv2_imshow
 
+image = cv2.imread("input.jpg")
+
+# Resize image
+resized = cv2.resize(image, (500, 500))
+
+# Convert to grayscale
+gray = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY)
+
+# Normalize image
+normalized = cv2.normalize(gray, None, 0, 255, cv2.NORM_MINMAX)
+
+print("Preprocessed Image")
+cv2_imshow(normalized)
+
+image = cv2.imread("input.jpg")
+
+# Gaussian Blur
+gaussian = cv2.GaussianBlur(image, (5,5), 0)
+
+# Median Filter
+median = cv2.medianBlur(image, 5)
+
+# Sharpening Filter
+kernel = np.array([[0,-1,0],
+                   [-1,5,-1],
+                   [0,-1,0]])
+
+sharpened = cv2.filter2D(image, -1, kernel)
+
+print("Gaussian Blur")
+cv2_imshow(gaussian)
+
+print("Median Filter")
+cv2_imshow(median)
+
+print("Sharpened Image")
+cv2_imshow(sharpened)
+
+image = cv2.imread("input.jpg", 0)
+
+# Sobel Edge Detection
+sobelx = cv2.Sobel(image, cv2.CV_64F, 1, 0, ksize=5)
+
+# Canny Edge Detection
+canny = cv2.Canny(image, 100, 200)
+
+print("Sobel Edge Detection")
+cv2_imshow(sobelx)
+
+print("Canny Edge Detection")
+cv2_imshow(canny)
+
 def add_logo_watermark(image_path, logo_path):
 
     image = cv2.imread(image_path)
